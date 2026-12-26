@@ -2,6 +2,23 @@
 """Wordless western standoff: robot vacuum vs one stubborn sock.
 Drawn entirely with PIL primitives at 2x, downscaled to 1024x1024.
 No text anywhere in the picture.
+
+Composition notes (the joke has to read at thumbnail size):
+- The rug is the main street: its trapezoid perspective, receding
+  diamonds and fringe pull the eye to the empty ground between the
+  two duelists, where a lint tumbleweed does the classic crossing.
+- The vacuum (left) is the gunslinger: cowboy hat tilted over a
+  lidar-turret visor with narrowed red eyes, side brush splayed like
+  fingers hovering over a dustbin holster, grit-teeth grille below.
+- The sock (right) refuses to move: upright striped tube, bandana
+  knot, arms akimbo, gritted teeth, one spur on its heel, toe cap
+  pointed straight at the vacuum.
+- High noon is told without words: the wall clock's hands both point
+  straight up, hard window light falls centre-frame, and long shadows
+  stretch toward the viewer. Sweat drops on both sides sell the wait.
+- Everything is vector-ish PIL shapes (ellipses, polygons, rounded
+  rectangles) rendered at 2x so edges stay clean after downscaling;
+  a fixed random seed keeps the dust motes identical on every run.
 """
 import math, os
 from PIL import Image, ImageDraw, ImageFilter
@@ -197,6 +214,8 @@ for _ in range(70):
     x=random.randint(240,800); y=random.randint(60,600); r=random.randint(2,5)
     ell((x-r,y-r,x+r,y+r),fill=(255,246,210,130))
 
+# Downscale once at the end: supersampling is what keeps the ink
+# outlines smooth; the seeded motes above make the PNG reproducible.
 img = img.resize((1024,1024), Image.LANCZOS)
 os.makedirs("/output", exist_ok=True)
 out = "/output/entry.png"
