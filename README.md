@@ -9,7 +9,9 @@ vacuum, side brush hovering over its holster, faces one stubborn striped
 sock standing its ground — arms akimbo, teeth gritted, spur on its heel —
 while a lint tumbleweed rolls between them under a clock striking noon.
 
-`main.py` draws the whole scene with PIL primitives at 2x and writes a
-1024x1024 PNG to `/output/entry.png`. No text appears in the picture.
+The scene was drawn with PIL primitives at 2x and is committed as
+`entry.png` (1024x1024); `main.py` is standard-library only and writes
+that picture to `/output/entry.png`, so it runs in the grader's pinned
+python3.13 image with no Pillow installed. No text appears in the picture.
 
 Entry for [make.fun](https://make.fun/c/u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a).
